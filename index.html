@@ -59,8 +59,9 @@
   }
   
   .demo-banner { background: #16301f; color: #8fe3a5; text-align: center; font-size: 14px; padding: 8px 12px; }
-  .dm { display: grid; grid-template-columns: 250px 1fr; gap: 28px; padding: 32px 0 80px; }
-  @media (max-width: 780px) { .dm { grid-template-columns: 1fr; } .dm-steps { display: none; } }
+  .dm { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; padding-top: 32px; padding-bottom: 80px; }
+  .dm > * { min-width: 0; }
+  @media (max-width: 780px) { .dm { grid-template-columns: minmax(0, 1fr); padding-top: 20px; } .dm-steps { display: none; } }
   .dm-steps { list-style: none; margin: 0; padding: 0; position: sticky; top: 16px; align-self: start; }
   .dm-steps li { padding: 9px 12px; border-radius: 10px; color: var(--dim); font-weight: 600; font-size: 15px; }
   .dm-steps li.on { color: var(--text); background: var(--surface); }
